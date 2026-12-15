@@ -1,0 +1,3 @@
+# Claude から使う MCP サーバーを動かす PC だけに必要
+-r requirements.txt
+fastmcp>=4.0

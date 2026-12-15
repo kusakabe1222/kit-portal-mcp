@@ -1,0 +1,19 @@
+# リモート MCP サーバー（HTTP）を常駐させる systemd ユーザーサービス（Linux / Raspberry Pi 用）
+# 置き場所: ~/.config/systemd/user/kitportal-mcp.service
+#   systemctl --user daemon-reload && systemctl --user enable --now kitportal-mcp.service
+# プロジェクトを ~/kit-portal-notifier 以外に置いた場合は下の2行を直す。
+
+[Unit]
+Description=KIT 学生ポータル MCP サーバー（HTTP）
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/kit-portal-notifier
+ExecStart=%h/kit-portal-notifier/.venv/bin/python mcp_server.py --http
+Restart=always
+RestartSec=30
+Nice=5
+
+[Install]
+WantedBy=default.target

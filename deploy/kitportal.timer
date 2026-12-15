@@ -1,0 +1,20 @@
+# 毎日 9:00〜9:05 ごろに実行（明日締切の課題を前日の朝に知らせる）
+# 置き場所: ~/.config/systemd/user/kitportal.timer
+# マシンのタイムゾーンが Asia/Tokyo になっていること（timedatectl で確認）
+#
+# NOTIFY_MODE=full にして1日2回にしたいときは、下の OnCalendar を
+#   OnCalendar=*-*-* 07:30:00
+#   OnCalendar=*-*-* 19:30:00
+# に置き換えて `systemctl --user daemon-reload` する。
+
+[Unit]
+Description=KIT 学生ポータルの課題通知（毎朝9時ごろ）
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+RandomizedDelaySec=5min
+# 9時に電源が切れていたら、起動後に1回だけ実行する
+Persistent=true
+
+[Install]
+WantedBy=timers.target

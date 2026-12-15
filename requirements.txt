@@ -1,0 +1,5 @@
+# 通知（常時起動マシン）に必要なもの
+playwright>=1.45
+beautifulsoup4>=4.12
+requests>=2.31
+python-dotenv>=1.0

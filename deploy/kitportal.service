@@ -1,0 +1,17 @@
+# systemd ユーザーサービス（Linux / Raspberry Pi 用）
+# 置き場所: ~/.config/systemd/user/kitportal.service
+# プロジェクトを ~/kit-portal-notifier に置いた前提。別の場所なら下の2行を直す。
+
+[Unit]
+Description=KIT 学生ポータルの締切通知
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/kit-portal-notifier
+ExecStart=%h/kit-portal-notifier/.venv/bin/python -m kitportal run
+TimeoutStartSec=300
+# 他の処理の邪魔をしないよう優先度を下げる
+Nice=10
+IOSchedulingClass=idle
